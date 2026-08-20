@@ -1,37 +1,28 @@
 # NEUROMOBILIZE
 
-A responsive, accessible assistive-technology dashboard prototype for the NEUROMOBILIZE adaptive backpack concept.
+NEUROMOBILIZE is an accessible **simulation/prototype** control interface for a conceptual wearable/backpack-style assistive-limb system. It is not a medical device and does not communicate with physical hardware.
 
-> **Safety note:** This is a software demonstration, not a medical device or clinically validated assistive system. Its device layer is simulated: it never sends signals to physical hardware.
+## What is implemented
 
-## Features
+- A system dashboard for connection, battery, operating mode, safety and active-module state
+- A visual wearable core with left/right arm and leg module state indicators
+- Safe simulated states: stowed, deploying, active, returning, unavailable and fault-ready presentation
+- User-selected assistance profiles (upper, lower, left, right, full body or custom), with no diagnosis or inferred needs
+- Confirmed simulated deploy/retract controls, Stop, Emergency Stop, reset, safe disconnect and an activity log
+- Accessibility settings for high contrast, larger text and reduced motion
+- A separable simulator control adapter in `src/services/deviceSimulator.js`, ready for a future validated BLE adapter implementing the same contract
 
-- Clear system, connection and safety status
-- Safe simulated device connection with connect/disconnect states
-- Confirmation-gated emergency-stop flow (simulated)
-- Assistive feature cards that explicitly state demo-only behaviour
-- Accessibility controls, keyboard focus styling and reduced-motion support
-- Responsive desktop, tablet and phone layout
-- A replaceable device-client abstraction ready for future certified BLE/Web Serial integration
+## Run and verify
 
-## Run locally
-
-Prerequisite: Node.js 18 or newer.
+Requires Node.js 18+.
 
 ```bash
 npm install
 npm run dev
-```
-
-Open the printed local URL (normally `http://localhost:5173`).
-
-## Verify
-
-```bash
 npm test
 npm run build
 ```
 
-## Hardware integration
+## Safety and hardware limitation
 
-The demo transport lives in `src/services/deviceClient.js`. Replace it only after implementing the device protocol, authentication, reliability handling, clinical/safety review and an appropriate emergency-stop path. Do not connect unvalidated hardware to this prototype.
+All motion, faults, connection state and emergency actions are simulated. Emergency Stop immediately stows simulated modules and enters a safe simulated state. Bluetooth/BLE transport, sensors, actuators, physical limb control, authentication and clinical/safety validation are **not implemented**. They must be implemented and independently validated before any physical device integration is considered.
